@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReDtect - User Logs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <div id="sidebarContainer"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>User logs</h1>
+          <p>Login, sync, account and approval activity</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="notif-btn" type="button" id="notifBellBtn" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="topbarNotifBadge">3</span>
+          </button>
+          <div class="dropdown-card hidden" id="notifDropdown">
+            <h4>Notifications</h4>
+            <div id="notifList"></div>
+          </div>
+          <div class="admin-pill" id="logoutBtn" title="Click to sign out">
+            <div class="admin-avatar">SA</div>
+            <span>System Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Filter Pills, Search User, Date Range & Export CSV -->
+      <div class="logs-toolbar">
+        <div class="logs-type-pills">
+          <button type="button" class="log-filter-pill active" data-type="ALL">All</button>
+          <button type="button" class="log-filter-pill" data-type="Login">Login</button>
+          <button type="button" class="log-filter-pill" data-type="Sync">Sync</button>
+          <button type="button" class="log-filter-pill" data-type="Account">Account</button>
+          <button type="button" class="log-filter-pill" data-type="Security">Security</button>
+        </div>
+
+        <div class="logs-right-controls">
+          <div class="search-box-pill logs-search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="logUserSearch" placeholder="Search user" />
+          </div>
+
+          <select class="pill-select" id="logDateRange">
+            <option value="Nov 28 - Dec 1">Nov 28 - Dec 1</option>
+            <option value="ALL">All dates</option>
+          </select>
+
+          <button type="button" class="btn-export-pill" id="exportLogsBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Column Audit Logs Table -->
+      <div class="panel-card logs-table-card">
+        <div class="table-scroll">
+          <table class="data-table logs-table">
+            <thead>
+              <tr>
+                <th>TIME</th>
+                <th>USER</th>
+                <th>ROLE</th>
+                <th>TYPE</th>
+                <th>DETAILS</th>
+                <th>DEVICE</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/logs.js"></script>
+</body>
+</html>

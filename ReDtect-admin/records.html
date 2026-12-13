@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReDtect - Synchronized Records</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <div id="sidebarContainer"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Synchronized records</h1>
+          <p>Observations stored in the central database (read-only)</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="notif-btn" type="button" id="notifBellBtn" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="topbarNotifBadge">3</span>
+          </button>
+          <div class="dropdown-card hidden" id="notifDropdown">
+            <h4>Notifications</h4>
+            <div id="notifList"></div>
+          </div>
+          <div class="admin-pill" id="logoutBtn" title="Click to sign out">
+            <div class="admin-avatar">SA</div>
+            <span>System Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Toolbar: Search, Risk Filter, Sync Filter, Date Range & Export CSV -->
+      <div class="records-toolbar">
+        <div class="records-filters-left">
+          <div class="search-box-pill records-search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="recSearch" placeholder="Search farmer, block or ID" />
+          </div>
+
+          <select class="pill-select" id="recRiskFilter">
+            <option value="ALL">All risk</option>
+            <option value="High">High</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Low">Low</option>
+          </select>
+
+          <select class="pill-select" id="recSyncFilter">
+            <option value="ALL">All sync status</option>
+            <option value="Synced">Synced</option>
+            <option value="Pending">Pending</option>
+            <option value="Failed">Failed</option>
+          </select>
+
+          <select class="pill-select" id="recDateFilter">
+            <option value="Nov 25 - Dec 1">Nov 25 - Dec 1</option>
+            <option value="ALL">All dates</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-export-pill" id="exportRecordsBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </button>
+      </div>
+
+      <!-- 3 KPI Summary Cards -->
+      <section class="records-kpi-grid">
+        <div class="rec-kpi-card mint">
+          <strong id="kpiTotalRecords">148</strong>
+          <span>Total records</span>
+        </div>
+        <div class="rec-kpi-card amber">
+          <strong id="kpiPendingSync">2</strong>
+          <span>Pending sync</span>
+        </div>
+        <div class="rec-kpi-card rose">
+          <strong id="kpiFailedSync">1</strong>
+          <span>Failed sync</span>
+        </div>
+      </section>
+
+      <!-- 8-Column Read-Only Observations Table -->
+      <div class="panel-card records-table-card">
+        <div class="table-scroll">
+          <table class="data-table records-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>CAPTURED</th>
+                <th>FARMER</th>
+                <th>BLOCK</th>
+                <th>GPS</th>
+                <th>DETECTIONS</th>
+                <th>RISK</th>
+                <th>SYNC</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/records.js"></script>
+</body>
+</html>
